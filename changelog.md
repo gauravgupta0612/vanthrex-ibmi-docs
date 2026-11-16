@@ -7,7 +7,7 @@ nav_order: 99
 
 # Changelog
 
-## 3.3.0 (not released yet)
+## 3.3.0
 
 **System and security insights — what Code for IBM i and Db2 for i users had to look for elsewhere.**
 
@@ -54,7 +54,7 @@ nav_order: 99
 - **Generate CALL Statement**: A ready-to-fill CALL (procedure), VALUES (scalar function) or SELECT … FROM TABLE() (table function), one named parameter per line with its mode and type, read from QSYS2.SYSROUTINES and SYSPARMS.
 - **SQL from a JSON Sample**: The selected (or copied) JSON turned into a VALUES JSON_OBJECT / JSON_ARRAY statement that returns it; replace the sample values with your columns.
 - **Maintained Temporary Indexes**: The temporary indexes the query engine maintains (QSYS2.MTI_INFO), most used first.
-- **Who Has It Locked? (IFS)**: Right-click an IFS file or folder (or the editor of an IFS file) to see the jobs that have it open right now (QSYS2.IFS_OBJECT_LOCK_INFO), with their user, number of opens and how they use it. Jobs that keep others from writing it (share-none modes, save locks, check-outs) are first and in red; click one for its job log, or *Work with the blocking jobs*. On a folder, every stream file directly in it is checked, and *Include subfolders* checks the whole tree below it. When saving an IFS file fails while other jobs have it open, Vanthrex says how many (and how many keep others from writing it) and offers the page in one click. Read only; needs IBM i 7.3 TR11, 7.4 TR5 or later.
+- **Who Has It Locked? (IFS)**: Right-click an IFS file or folder (or the editor of an IFS file) to see the jobs that have it open right now (QSYS2.IFS_OBJECT_LOCK_INFO), with their user, number of opens and how they use it. Jobs that keep others from writing it (share-none modes, save locks, check-outs) are first and in red; click one for its job log, or *Work with the blocking jobs*. On a folder, every stream file directly in it is checked, and *Include subfolders* checks the whole tree below it. When saving an IFS file fails while other jobs have it open, Vanthrex says how many (and how many keep others from writing it) and offers the page in one click. Each job shows its status in plain words (waiting for a reply, waiting for a lock, running…), its function and subsystem; a job waiting for a reply is marked, since a stuck job is often the one holding the file. *Tell me when it is free* watches a file every 10 seconds (up to 30 minutes, cancellable) and says when no job keeps others from writing it any more, with a button to open it. Read only; needs IBM i 7.3 TR11, 7.4 TR5 or later.
 - **System Checks** (*System Checks…* in the command palette or the quick menu): one menu of all the system checks (with the new System Diagnostics, Security Configuration, Fix Currency, Hardware, Network, Subsystem Setup and Save Files pages) and five new pages (`src/features/systemChecksView.ts`, `src/core/systemChecks.ts`):
   - **Backup freshness**: every user library with the date of its last save, never saved or older than `vanthrex.backupDays` (7 by default) marked.
   - **Sign-on problems**: users locked out after invalid sign-on attempts, users close to it, passwords and profiles expired or expiring — each with its fix, opened in the CL prompter (F4) so nothing changes without a look.
@@ -65,6 +65,11 @@ nav_order: 99
   - **RPG recipes:** Add an SQLSTATE check after every EXEC SQL; Insert GET DIAGNOSTICS (message of the last SQL error); Insert splitting a text into an array; Insert a FOR-EACH loop over an array; Insert sorting a data structure array by a subfield; Insert the first and last day of the month; Insert days, months and years between two dates; Insert SND-MSG (job log or escape message); Insert a multi-row FETCH (100 rows at a time); Insert a check that an object exists (SQL).
   - **SQL recipes:** Top rows per group (ROW_NUMBER); Add a running total column; Add the previous row's value and the change (LAG); Add each row's percent of the total; Pivot: one column per value; Values of a column as one list per group (LISTAGG); Rows that differ from another table (EXCEPT); Delete duplicate rows, keep the first (preview first); Missing numbers in a numbered column (gaps); Insert a recursive query (parent / child tree).
   - **CL recipes:** Insert a loop over the objects of a library; Insert a loop over the members of a file; Insert a QShell command that stops on failure; Insert a library list change that is put back.
+
+**Fixes**
+
+- **PDM: work with objects (WRKOBJPDM)** showed an empty list with `SQL0104 Token EXISTS not valid` on some systems (issue #16). The query that marks source files (PF-SRC) used EXISTS inside a CASE, which some Db2 for i levels do not accept; it now uses a LEFT JOIN. The same change was made to the **Messages** view (which inquiry messages still need a reply).
+- **Members opened for display** (PDM option 5) are now marked read-only in a way every VS Code version accepts.
 
 ## 3.2.1
 

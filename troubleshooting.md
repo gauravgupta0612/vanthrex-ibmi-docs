@@ -121,3 +121,7 @@ You switched systems after opening the member. Switch back (status bar or **Swit
 ## IFS Space Map: SQL0443 INVALID OMIT_LIST PARAMETER
 
 Fixed in **3.2.1**. Update the extension (Extensions view → Vanthrex → Update), then open the map again.
+
+## PDM object list empty: SQL0104 Token EXISTS not valid
+
+Fixed in **3.3.0**. Update the extension (Extensions view → Vanthrex → Update), then open **Work with Objects (PDM)** again.

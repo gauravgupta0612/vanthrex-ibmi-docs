@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 683 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
+All 684 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -625,6 +625,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Table Statistics | `vanthrex.tableStatistics` |  |
 | Take a Library Snapshot | `vanthrex.librarySnapshot` |  |
 | Team Coding Standards… | `vanthrex.standards.edit` |  |
+| Tell Me When It Is Free | `vanthrex.ifsLocks.watch` |  |
 | Text to an EBCDIC hex literal | `vanthrex.dev.toEbcdicHex` |  |
 | Time This SQL Statement (Several Runs) | `vanthrex.sqlBenchmark` |  |
 | TODO and FIXME Notes in Open Sources… | `vanthrex.sourceNotes` |  |

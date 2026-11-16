@@ -8,11 +8,11 @@ nav_order: 1
 # New in 3.3
 {: .no_toc }
 
-System health and security, System Checks, and 124 more developer tools: one overview page, which job blocks which, what is close to an IBM i limit, a security score, the security audit journal hour by hour, the disk units of each ASP, the statistics of the SQL inside your programs, and VS Code tasks that run on the IBM i.
+System health and security, System Checks, system service pages, workbench actions and 124 more developer tools: one overview page, which job blocks which, what is close to an IBM i limit, a security score, the security audit journal hour by hour, the disk units of each ASP, the statistics of the SQL inside your programs, and VS Code tasks that run on the IBM i.
 {: .fs-6 .fw-300 }
 
 {: .note }
-> **Coming in version 3.3.0.** These pages are in the source on GitHub and will be on the Marketplace with the 3.3.0 release. The pictures are drawn with Vanthrex's own code and sample data; in VS Code each page is interactive.
+> **Released in version 3.3.0.** Update the extension (Extensions view → Vanthrex → Update) to get every page below. The pictures are drawn with Vanthrex's own code and sample data; in VS Code each page is interactive.
 
 1. TOC
 {:toc}
@@ -150,6 +150,42 @@ The menu also leads to the System Health Overview, Lock Wait Chains, Limits Watc
 <div class="showcase"><div class="showcase-text"><h3>Backup freshness</h3><p>Every user library with the date of its last SAVLIB or SAVCHGOBJ, the oldest first. Click a library for its information.</p></div><div class="showcase-demo"><div class="demo"><div class="demo-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">Backup freshness</span><span class="label">sample data</span></div><pre class="demo-code"><span class="line">Level     Library  Last saved  Days  Finding</span><span class="line">────────  ───────  ──────────  ────  ───────────────────────</span><span class="line">● High    TESTLIB  —                 Never saved.</span><span class="line">● High    ARCHIVE  <span class="n">2026</span>-<span class="n">06</span>-<span class="n">30</span>  <span class="n">134</span>   Not saved for <span class="n">134</span> days.</span><span class="line">● Medium  APPDTA   <span class="n">2026</span>-<span class="n">10</span>-<span class="n">20</span>  <span class="n">22</span>    Not saved for <span class="n">22</span> days.</span><span class="line">  Info    APPLIB   <span class="n">2026</span>-<span class="n">11</span>-<span class="n">11</span>  <span class="n">0</span>     Saved <span class="n">0</span> day(s) ago.</span></pre></div></div></div>
 <div class="showcase"><div class="showcase-text"><h3>Sign-on problems</h3><p>For the help desk: who cannot sign on and why. <strong>Fix (F4)…</strong> opens CHGUSRPRF in the prompter, filled in.</p></div><div class="showcase-demo"><div class="demo"><div class="demo-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">Sign-on problems</span><span class="label">QMAXSIGN = 3</span></div><pre class="demo-code"><span class="line">Level     User      Problem                                                      Fix (F4)</span><span class="line">────────  ────────  ───────────────────────────────────────────────────────────  ─────────────────────────────────────────</span><span class="line">● High    BATCHUSR  Password expired on <span class="n">2026</span>-<span class="n">11</span>-<span class="n">04</span>.                              CHGUSRPRF USRPRF(BATCHUSR) PWDEXP(<span class="sp">*YES</span>)</span><span class="line">● High    JSMITH    Disabled after <span class="n">3</span> invalid sign-on attempts.                   CHGUSRPRF USRPRF(JSMITH) STATUS(<span class="sp">*ENABLED</span>)</span><span class="line">● High    MLEROY    <span class="n">2</span> invalid sign-on attempt(s): the profile is disabled at <span class="n">3</span>.</span><span class="line">● Medium  APARKER   Password expires in <span class="n">3</span> day(s).</span></pre></div></div></div>
 <div class="showcase"><div class="showcase-text"><h3>Job descriptions that name a user</h3><p>A job description with USER(APPADMIN) that *PUBLIC may use lets anyone submit jobs that run as APPADMIN.</p></div><div class="showcase-demo"><div class="demo"><div class="demo-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">Job descriptions that name a user</span><span class="label">sample data</span></div><pre class="demo-code"><span class="line">Level   Job description  User      <span class="sp">*PUBLIC</span>   Finding</span><span class="line">──────  ───────────────  ────────  ────────  ──────────────────────────────────────────────────────────────────────────────</span><span class="line">● High  APPLIB/NIGHTLY   APPADMIN  <span class="sp">*USE</span>      <span class="sp">*PUBLIC</span> <span class="sp">*USE</span>: anyone can submit jobs that run as APPADMIN, a powerful profile.</span><span class="line">  Info  APPLIB/BATCH     APPUSR    <span class="sp">*EXCLUDE</span>  Runs as APPUSR.</span></pre></div></div></div>
+
+## System service pages
+
+Nine read-only pages for the parts of the system you normally reach through several green-screen commands. Open them from the command palette, the quick menu (`Ctrl+Alt+I`) or **System Checks**.
+
+| Page | What it shows |
+|---|---|
+| **Network Configuration** | TCP/IP of the connection, network attributes, the Telnet, SMTP and time (NTP) servers, HTTP servers, relational database entries and the subsystems server jobs are routed to (QSYS2.TCPIP_INFO, NETWORK_ATTRIBUTE_INFO, TELNET_SERVER_ATTRIBUTES, SMTP_ATTRIBUTES, TIME_PROTOCOL_INFO, HTTP_SERVER_INFO, RDB_ENTRY_INFO, SERVER_SBS_ROUTING). Read only. |
+| **Fix Currency** | Firmware level against IBM's, defective PTFs installed and CVEs not yet fixed, plus the Electronic Service Agent status (QSYS2.FIRMWARE_CURRENCY, DEFECTIVE_PTF_CURRENCY, CVE_CURRENCY, ELECTRONIC_SERVICE_AGENT_INFO). Read only. |
+| **Hardware and Devices** | The status of lines, controllers and devices, the hardware resources and NVMe devices, failed or damaged ones in red (QSYS2.CONFIGURATION_STATUS, HARDWARE_RESOURCE_INFO, NVME_INFO). Read only. |
+| **Subsystem Setup** | For one subsystem or all: autostart jobs, routing entries, prestart jobs, job queue entries, workstation and communications entries and pools (QSYS2.AUTOSTART_JOB_INFO, ROUTING_ENTRY_INFO, PRESTART_JOB_INFO, JOB_QUEUE_ENTRIES, WORKSTATION_INFO, COMMUNICATIONS_ENTRY_INFO, SUBSYSTEM_POOL_INFO). Read only. |
+| **Save Files and Tapes** | Save files with what and when they saved, tape cartridges and media libraries (QSYS2.SAVE_FILE_INFO, TAPE_CARTRIDGE_INFO, MEDIA_LIBRARY_INFO). Read only. |
+| **System Diagnostics** | Problems logged, recently ended jobs (abnormal ends in red), the largest temporary storage buckets, active watches, Java virtual machines and Collection Services (QSYS2.PROBLEM_INFO, ENDED_JOB_INFO, SYSTMPSTG, WATCH_INFO, JVM_INFO, COLLECTION_SERVICES_INFO). Read only. |
+| **Security Configuration** | The security attributes, the certificates applications use and the exit points with their programs (QSYS2.SECURITY_INFO, CERTIFICATE_USAGE_INFO, EXIT_POINT_INFO). Read only. |
+| **Job Internals** | For one job: its open files, the IFS objects it uses and its database connections (QSYS2.OPEN_FILES, IFS_JOB_INFO, ACTIVE_DB_CONNECTIONS). Read only. |
+| **Maintained Temporary Indexes** | The temporary indexes the query engine maintains (QSYS2.MTI_INFO), most used first. |
+
+## Workbench actions
+
+Everyday actions on members, libraries, IFS files and tables, from the right-click menus of the views and the command palette.
+
+| Action | What it does |
+|---|---|
+| **Rename Member and Change Descriptions** | Rename a member (RNMM) and change the description of a member (CHGPFM) or an object (CHGOBJD) from the Libraries view. |
+| **Library List Order and Clean-up** | Move a library up or down in your library list, and remove the libraries that no longer exist. |
+| **Library Actions** | Change the description of a library, copy it to a new library (CPYLIB), rename it, clear it or delete it. Clear and delete ask you to type the library name; IBM libraries (Q…, SYS…, #…) cannot be renamed, cleared or deleted from here, and the library list follows a rename or a delete. |
+| **Download Members to This PC** | One member, a source file or every source file of a library to a local folder, laid out Library → File → Member, File → Member or all in one folder. |
+| **Replace a Member from a File on This PC** | Upload a local file into a member: replace a member, or add one to a source file (the name and type come from the file name). |
+| **Compare with an IFS File or a File on This PC** | Compare the open member or file side by side with any IFS file or a local file. |
+| **Shared Snippets** | Save the selection (or the whole file) as a snippet in an IFS folder and insert snippets from it; point vanthrex.sharedSnippets.folder to a folder the team can write to so everyone shares them. |
+| **Find IFS Files by Name** | Find stream files by name or pattern (*.rpgle, order…) under a folder and all its subfolders, and open one. |
+| **Who Has It Locked? (IFS)** | Right-click an IFS file or folder (or the editor of an IFS file) to see the jobs that have it open right now (QSYS2.IFS_OBJECT_LOCK_INFO), with their user, number of opens and how they use it. Jobs that keep others from writing it (share-none modes, save locks, check-outs) are first and in red; click one for its job log, or *Work with the blocking jobs*. On a folder, every stream file directly in it is checked, and *Include subfolders* checks the whole tree below it. When saving an IFS file fails while other jobs have it open, Vanthrex says how many (and how many keep others from writing it) and offers the page in one click. Each job shows its status in plain words (waiting for a reply, waiting for a lock, running…), its function and subsystem; a job waiting for a reply is marked, since a stuck job is often the one holding the file. *Tell me when it is free* watches a file every 10 seconds (up to 30 minutes, cancellable) and says when no job keeps others from writing it any more, with a button to open it. Read only; needs IBM i 7.3 TR11, 7.4 TR5 or later. |
+| **Next and Previous Changed Block** | Jump to the next or previous block of lines changed since the highlight date (or not saved yet). |
+| **Clear and Copy Table Data** | Clear the rows of a table (CLRPFM, after typing its name), or copy its rows to another table: replace or add them, columns matched by name, or create the copy (CPYF). |
+| **Generate CALL Statement** | A ready-to-fill CALL (procedure), VALUES (scalar function) or SELECT … FROM TABLE() (table function), one named parameter per line with its mode and type, read from QSYS2.SYSROUTINES and SYSPARMS. |
+| **SQL from a JSON Sample** | The selected (or copied) JSON turned into a VALUES JSON_OBJECT / JSON_ARRAY statement that returns it; replace the sample values with your columns. |
 
 ## 50 more developer tools
 
@@ -382,6 +418,11 @@ Twenty-four more tools in the **Developer Toolbox** (`Ctrl+Alt+A`): error handli
 | Insert a QShell command that stops on failure | `QIBM_QSH_CMD_ESCAPE_MSG + QSH + MONMSG QSH0005` |
 | Insert a library list change that is put back | `RTVJOBA USRLIBL … CHGLIBL … QCMDEXC` |
 
+## Fixed in 3.3.0
+
+- **PDM: work with objects (WRKOBJPDM)** showed an empty list with `SQL0104 Token EXISTS not valid` on some systems ([issue #16](https://github.com/gauravgupta0612/silverlake-ibmi/issues/16)). The query now uses a LEFT JOIN that every Db2 for i level accepts; the **Messages** view had the same pattern and is fixed too.
+- **Members opened for display (PDM option 5)** are now marked read-only in a way every VS Code version accepts.
+
 ## Where to find them
 
 | Page | Command palette | Also |
@@ -395,6 +436,8 @@ Twenty-four more tools in the **Developer Toolbox** (`Ctrl+Alt+A`): error handli
 | Embedded SQL Statement Statistics | Embedded SQL Statement Statistics… | right-click a library or a program |
 | Tasks | Terminal → Run Task… | `.vscode/tasks.json` |
 | System Checks | System Checks (Backups, Sign-on, Security…)… | quick menu |
+| System service pages | Network Configuration, Fix Currency, Hardware and Devices… | quick menu, System Checks |
+| Workbench actions | Rename Member, Library Actions, Download Members… | right-click in the Libraries and IFS views |
 | 124 developer tools | Vanthrex Tools: … | `Ctrl+Alt+A` in a source |
 
-All the pages only read: nothing is created or changed on the IBM i. The developer tools only change the source in the editor.
+All the pages only read: nothing is created or changed on the IBM i. The workbench actions change only what you pick (clear and delete ask you to type the name first), and the developer tools only change the source in the editor.

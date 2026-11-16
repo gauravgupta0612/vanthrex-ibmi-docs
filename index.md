@@ -13,12 +13,12 @@ description: "Vanthrex for IBM i — connect, browse, edit, compile, query and m
   <a class="btn btn-outline fs-5" href="{{ "/installation.html" | relative_url }}">Get started</a>
   <a class="btn btn-outline fs-5" href="{{ "/examples.html" | relative_url }}">Try the examples</a>
   <a class="btn btn-outline fs-5" href="#see-what-it-does">See what it does</a>
-  <div class="badges"><span>Version 3.2.1</span><span>Free · MIT License</span><span>RPG · CL · SQL · DDS · COBOL</span><span>8 languages</span></div>
+  <div class="badges"><span>Version 3.3.0</span><span>Free · MIT License</span><span>RPG · CL · SQL · DDS · COBOL</span><span>8 languages</span></div>
 </div>
 
 <div class="stats">
   <div><strong>50+</strong><span>checks while you type</span></div>
-  <div><strong>500+</strong><span>commands</span></div>
+  <div><strong>680+</strong><span>commands</span></div>
   <div><strong>4</strong><span>languages checked: RPG, CL, SQL, DDS</span></div>
   <div><strong>8</strong><span>interface languages</span></div>
 </div>
@@ -31,7 +31,7 @@ description: "Vanthrex for IBM i — connect, browse, edit, compile, query and m
   <a class="card" href="{{ "/features-data.html" | relative_url }}"><span class="card-icon">🗄️</span><span class="card-title">Db2 for i & data</span><span class="card-text">SQL with autocomplete, a safe data grid, Explain, index advisor, DEV ↔ PROD compare, Excel / CSV / JSON.</span></a>
   <a class="card" href="{{ "/features-operate.html" | relative_url }}"><span class="card-icon">⚙️</span><span class="card-title">Operate the system</span><span class="card-text">Jobs, QSYSOPR, spooled files, subsystems, user profiles, journals, authorities, storage — production-safe.</span></a>
   <a class="card" href="{{ "/coming-from-code-for-ibmi.html" | relative_url }}"><span class="card-icon">👥</span><span class="card-title">Work as a team</span><span class="card-text">Import from Code for IBM i, one team setup file, shared coding standards and a code health report.</span></a>
-  <a class="card" href="{{ "/features-3-2.html" | relative_url }}"><span class="card-icon">🆕</span><span class="card-title">What's new in 3.2</span><span class="card-text">Visual insights: space maps, an active jobs map, a batch job timeline, a journal heat map, an index advice chart and a change calendar.</span></a>
+  <a class="card" href="{{ "/features-3-3.html" | relative_url }}"><span class="card-icon">🆕</span><span class="card-title">What's new in 3.3</span><span class="card-text">System health and security: one overview page, System Checks, lock waits, limits, a security score, service pages and 124 more developer tools.</span></a>
 </div>
 
 ## See what it does
@@ -70,4 +70,4 @@ Something not working? See [Troubleshooting](troubleshooting.md) and the [FAQ](f
 
 ---
 
-Current version: **3.2.1** · [What's new](whats-new.md) · [Changelog](changelog.md) · Free and open source under the MIT License.
+Current version: **3.3.0** · [What's new](whats-new.md) · [Changelog](changelog.md) · Free and open source under the MIT License.
