@@ -42,6 +42,16 @@ Set up a connection, then browse libraries, source files, members, objects and t
 - Disconnect one system with the ✕ next to it, or all with **Disconnect All Systems**.
 - Prefer one system at a time? Turn off `vanthrex.connections.keepOthersOpen`.
 
+## Favorite connections
+
+Many connections? Star the ones you work on now.
+
+- Hover a connection in the **Connections** view and click **☆**: it becomes **★** and moves to the top. Click **★** again to remove it.
+- **Show Only Favorite Connections** (in the view's **⋯** menu) hides the others; connected systems always stay visible. **Show All Connections** brings them back.
+- **Switch IBM i System** lists the favorites first too.
+
+Favorites are kept per user on this PC; they are not part of the team setup file.
+
 ## Libraries & Source browser
 
 **What it is:** Your library list as a tree. Under each library are its **Source files** and members, and its **Objects** (programs, files, service programs…).

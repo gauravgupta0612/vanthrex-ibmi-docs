@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 731 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
+All 735 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -38,6 +38,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Add Note to This Line… | `vanthrex.notes.add` |  |
 | Add paging (OFFSET … FETCH NEXT) | `vanthrex.dev.addPaging` |  |
 | Add the previous row's value and the change (LAG) | `vanthrex.dev.sqlPrevious` |  |
+| Add to Favorite Connections | `vanthrex.connectionFavorite` |  |
 | Add to Favorites | `vanthrex.menus.addFavorite` |  |
 | Add User to Authorization List… | `vanthrex.secadm.addAutlEntry` |  |
 | AI: Ask the IBM i Assistant… | `vanthrex.ai.open` |  |
@@ -543,6 +544,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Remove Connection | `vanthrex.deleteConnection` |  |
 | Remove duplicate lines | `vanthrex.dev.uniqueLines` |  |
 | Remove EVAL and CALLP | `vanthrex.dev.removeEval` |  |
+| Remove from Favorite Connections | `vanthrex.connectionUnfavorite` |  |
 | Remove from Favorites | `vanthrex.menus.removeFavorite` |  |
 | Remove Library | `vanthrex.macros.removeLibrary` |  |
 | Remove Library from List | `vanthrex.removeLibrary` |  |
@@ -623,6 +625,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Set Protection (Production / Read-Only)… | `vanthrex.setProtection` |  |
 | Set the selected variables to empty | `vanthrex.dev.initVars` |  |
 | Short system name for a long SQL name | `vanthrex.dev.ibmiSystemName` |  |
+| Show All Connections | `vanthrex.connectionsShowAll` |  |
 | Show Command Definition | `vanthrex.macros.showDefinition` |  |
 | Show IBM i Quick Menu | `vanthrex.showMenu` | Ctrl+Alt+I |
 | Show Job Log | `vanthrex.jobLog` |  |
@@ -630,6 +633,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Show Macro-Command Definition | `vanthrex.macros.libraryMacroDefinition` |  |
 | Show Modules & Exports | `vanthrex.serviceProgramInfo` |  |
 | Show My Changes Since the Last Compile | `vanthrex.changedSinceCompile` |  |
+| Show Only Favorite Connections | `vanthrex.connectionsShowFavorites` |  |
 | Show or Hide Hidden Files (.name) | `vanthrex.ifsToggleHidden` |  |
 | Show Output Log | `vanthrex.showOutput` |  |
 | Show Queries Running Now | `vanthrex.activeQueries` |  |
