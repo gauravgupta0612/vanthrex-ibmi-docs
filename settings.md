@@ -151,6 +151,11 @@ Open **File → Preferences → Settings** and search for *Vanthrex*, or edit `s
 <tr><td><code>vanthrex.editor.terminalLinks</code></td><td>boolean</td><td><code>true</code></td><td>In every terminal, LIB/FILE(MEMBER), message IDs (CPF9801, MCH1210…) and IFS paths become links: click to open the member or file, or explain the message.</td></tr>
 <tr><td><code>vanthrex.sharedSnippets.folder</code></td><td>string</td><td><code>""</code></td><td>IFS folder of shared snippets: set it to a folder your team can write to, for example /shared/vanthrex/snippets, so everyone sees the same snippets. {user} is replaced by the user profile. Empty: /home/{user}/.vanthrex/snippets (only yours).</td></tr>
 <tr><td><code>vanthrex.backupDays</code></td><td>number</td><td><code>7</code></td><td>Days after which <strong>Backup Freshness</strong> marks a library as not saved lately.</td></tr>
+<tr><td><code>vanthrex.lockWhileEditing</code></td><td>boolean</td><td><code>true</code></td><td>While a member is open for editing, hold a shared lock on it so other people see who is editing it: SEU shows the member as in use, and Vanthrex shows <strong>locked by</strong> with your name. Readers are not blocked; the lock is released when you close the editor.</td></tr>
+<tr><td><code>vanthrex.ifs.showHiddenFiles</code></td><td>boolean</td><td><code>true</code></td><td>Show files and folders whose name starts with a dot (.profile, .git…) in the IFS view.</td></tr>
+<tr><td><code>vanthrex.ifs.sortBy</code></td><td>string</td><td><code>"name"</code></td><td>Order of the IFS view: by name, or newest first. Folders always come first.</td></tr>
+<tr><td><code>vanthrex.deploy.method</code></td><td>string</td><td><code>"changed"</code></td><td>What *Deploy Changes* (and Build) uploads to the IFS deploy folder. As in Code for IBM i.</td></tr>
+<tr><td><code>vanthrex.macroLibraries</code></td><td>array</td><td><code>[]</code></td><td>IBM i libraries whose macro-commands are shown under <strong>IBM i Libraries</strong> in the CL Macros view (e.g. <code>["MYMACLIB"]</code>). Libraries of your library list that hold macro-commands are shown too.</td></tr>
 </tbody>
 </table>
 

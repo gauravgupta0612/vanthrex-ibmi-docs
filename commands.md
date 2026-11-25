@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 684 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
+All 731 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -33,6 +33,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Add Job Schedule Entry… | `vanthrex.addJobSchedule` |  |
 | Add Library to Library List | `vanthrex.tracker.addLibrary` |  |
 | Add Library… | `vanthrex.addLibrary` |  |
+| Add Library… | `vanthrex.macros.addLibrary` |  |
 | Add Message Description… | `vanthrex.messageFile.add` |  |
 | Add Note to This Line… | `vanthrex.notes.add` |  |
 | Add paging (OFFSET … FETCH NEXT) | `vanthrex.dev.addPaging` |  |
@@ -93,6 +94,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Change Keyword Case… | `vanthrex.rpg.keywordCase` |  |
 | Change Library Description… | `vanthrex.changeLibraryText` |  |
 | Change Member Description… | `vanthrex.changeMemberText` |  |
+| Change Member Type… | `vanthrex.changeMemberType` |  |
 | Change Object Description… | `vanthrex.changeObjectText` |  |
 | Change Owner or Authority of Many Objects… | `vanthrex.bulkOwnerAuthority` |  |
 | Change Permission… | `vanthrex.ifsPermissions.row` |  |
@@ -102,6 +104,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Check Authority (Can a User Use This?)… | `vanthrex.checkAuthority` |  |
 | Check Connection Health | `vanthrex.connection.health` |  |
 | Check for Problem Characters | `vanthrex.checkCharacters` |  |
+| Check Macro-Command… | `vanthrex.macros.checkLibraryMacro` |  |
 | Check Service Program Signatures | `vanthrex.signatureCheck` |  |
 | Choose Which Jobs to Show… | `vanthrex.filterJobs` |  |
 | CL command → RPG call (QSYS2.QCMDEXC) | `vanthrex.dev.rpgCl` |  |
@@ -113,6 +116,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Clear Data Queue… | `vanthrex.clearDataQueue` |  |
 | Clear Library (Delete All Objects)… | `vanthrex.clearLibrary` |  |
 | Clear Recent | `vanthrex.menus.clearRecent` |  |
+| Clear Recent Runs | `vanthrex.macros.clearHistory` |  |
 | Clear SQL History | `vanthrex.clearSqlHistory` |  |
 | Clear Table Data… | `vanthrex.clearTableData` |  |
 | Clear the Member Cache | `vanthrex.memberCache.clear` |  |
@@ -161,10 +165,15 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Copy as an SQL call (QSYS2.QCMDEXC) | `vanthrex.dev.toQcmdexc` |  |
 | Copy as embedded SQL for RPG | `vanthrex.dev.sqlToEmbedded` |  |
 | Copy as Markdown | `vanthrex.dev.copyMarkdown` |  |
+| Copy CL Commands | `vanthrex.macros.copy` |  |
+| Copy Command | `vanthrex.macros.copyCommand` |  |
 | Copy Data Structure Layout | `vanthrex.dsLayout.copy` |  |
 | Copy DSPMSGD for the message ID | `vanthrex.dev.ibmiMessage` |  |
+| Copy Filter… | `vanthrex.filter.copy` |  |
 | Copy IFS Path | `vanthrex.ifsCopyPath` |  |
 | Copy Library… | `vanthrex.copyLibrary` |  |
+| Copy Macro-Command Name | `vanthrex.macros.copyLibraryMacroName` |  |
+| Copy Member Path… | `vanthrex.copyMemberPath` |  |
 | Copy Members to Another Source File… | `vanthrex.copyMembers` |  |
 | Copy Objects to Another Library… | `vanthrex.copyObjects` |  |
 | Copy Release Notes | `vanthrex.changeReport.copy` |  |
@@ -184,6 +193,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Create IFS Folder or File… | `vanthrex.createIfs` |  |
 | CREATE INDEX for this SELECT | `vanthrex.dev.indexForSelect` |  |
 | Create Library… | `vanthrex.createLibrary` |  |
+| Create Macro-Command… | `vanthrex.macros.createLibraryMacro` |  |
 | Create SQL Procedure for This Program… | `vanthrex.sqlWrapper` |  |
 | CREATE TABLE → CREATE OR REPLACE TABLE | `vanthrex.dev.createOrReplace` |  |
 | Create Table From CSV or Excel File… | `vanthrex.csvToTable` |  |
@@ -192,6 +202,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | CREATE VIEW from this SELECT | `vanthrex.dev.sqlCreateView` |  |
 | CRUD Matrix (Which Program Uses Which File) | `vanthrex.crudMatrix` |  |
 | CSV lines to SQL VALUES / INSERT | `vanthrex.dev.csvToValues` |  |
+| Custom Variables for Actions… | `vanthrex.customVariables` |  |
 | Data Profile of a Table… | `vanthrex.profileTable` |  |
 | Data structure from CREATE TABLE | `vanthrex.dev.dsFromTable` |  |
 | Data Structure Layout (Positions and Lengths) | `vanthrex.dsLayout` |  |
@@ -205,13 +216,19 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Delete | `vanthrex.ifsDelete` |  |
 | DELETE → SELECT (see the rows first) | `vanthrex.dev.sqlDeleteToSelect` |  |
 | Delete a Saved Set of Sources… | `vanthrex.sourceSet.delete` |  |
+| Delete CL Macro… | `vanthrex.macros.delete` |  |
 | Delete duplicate rows, keep the first (preview first) | `vanthrex.dev.sqlDeleteDups` |  |
+| Delete Filter | `vanthrex.filter.delete` |  |
 | Delete Library… | `vanthrex.deleteLibrary` |  |
+| Delete Locally Deleted Files from the IFS… | `vanthrex.deployCleanup` |  |
+| Delete Macro-Command… | `vanthrex.macros.deleteLibraryMacro` |  |
 | Delete Member | `vanthrex.deleteMember` |  |
 | Delete Object | `vanthrex.objectDelete` |  |
 | Delete Spooled File | `vanthrex.spoolDelete` |  |
 | Deploy All Files to IBM i (IFS) | `vanthrex.deployAll` |  |
+| Deploy by Comparing with the IFS (Checksums) | `vanthrex.deployCompare` |  |
 | Deploy Changes to IBM i (IFS) | `vanthrex.deploy` |  |
+| Deploy Git Changes to IBM i (IFS) | `vanthrex.deployGit` |  |
 | Developer Converters (Packed, EBCDIC, Dates)… | `vanthrex.converters` |  |
 | Disable Unused Profiles | `vanthrex.secadm.disableInactive` |  |
 | Disconnect | `vanthrex.disconnect` |  |
@@ -224,9 +241,14 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | DROP TABLE IF EXISTS for this CREATE TABLE | `vanthrex.dev.sqlDrop` |  |
 | Drop Unused Index | `vanthrex.dropIndex` |  |
 | DSPLY the selected variables (for testing) | `vanthrex.dev.traceVars` |  |
+| Duplicate CL Macro | `vanthrex.macros.duplicate` |  |
+| Duplicate Macro-Command… | `vanthrex.macros.duplicateLibraryMacro` |  |
 | E-mail Query Result (Excel)… | `vanthrex.emailQuery` |  |
 | EBCDIC hex literal to text | `vanthrex.dev.fromEbcdicHex` |  |
+| Edit CL Macro… | `vanthrex.macros.edit` |  |
 | Edit Connection… | `vanthrex.editConnection` |  |
+| Edit Filter… | `vanthrex.filter.edit` |  |
+| Edit Macro-Command Steps (5250)… | `vanthrex.macros.editLibraryMacro` |  |
 | Edit Table Data… | `vanthrex.editData` |  |
 | Embedded SQL Statement Statistics… | `vanthrex.sqlStatementStats` |  |
 | End Job… | `vanthrex.endJob` |  |
@@ -237,6 +259,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Explain SQL (Performance) | `vanthrex.explainSql` |  |
 | Explain SQLCODE / SQLSTATE / RPG Status… | `vanthrex.explainCode` |  |
 | Export a Team Setup File… | `vanthrex.team.export` |  |
+| Export CL Macros… | `vanthrex.macros.export` |  |
 | Export Data Differences (CSV)… | `vanthrex.exportDataCompare` |  |
 | Export Notebook to Markdown | `vanthrex.notebook.exportMarkdown` |  |
 | Export Query Result (Excel, CSV, JSON)… | `vanthrex.exportQuery` |  |
@@ -247,6 +270,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Failed Job Options | `vanthrex.failedJobs.row` |  |
 | Failed Jobs (Ended Abnormally) | `vanthrex.failedJobs` |  |
 | Field Finder… | `vanthrex.fieldFinder` |  |
+| Filter Macro-Commands… | `vanthrex.macros.filterLibrary` |  |
 | Filter Members by Last Change… | `vanthrex.filterMembersByDate` |  |
 | Find & Open Member… | `vanthrex.findMember` | Ctrl+Alt+M |
 | Find a CL Command… | `vanthrex.findCommand` |  |
@@ -275,6 +299,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Generate Binder Source From the Exports | `vanthrex.rpg.binderSource` |  |
 | Generate CALL Statement for a Procedure or Function… | `vanthrex.generateCall` |  |
 | Generate Documentation (Markdown) | `vanthrex.generateDocs` |  |
+| Generate Macro-Command… | `vanthrex.macros.generateLibraryMacro` |  |
 | Generate Prototype from Procedure | `vanthrex.generatePrototype` |  |
 | Generate RPG Code for This Table | `vanthrex.generateRpgForTable` |  |
 | Generate RPG for This Query | `vanthrex.queryToRpg` |  |
@@ -316,6 +341,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | IFS Space Map (Visual)… | `vanthrex.ifsSpaceMap` |  |
 | Impact Analysis (Who Uses This?)… | `vanthrex.impactAnalysis` |  |
 | Import a Team Setup File… | `vanthrex.team.import` |  |
+| Import CL Macros… | `vanthrex.macros.import` |  |
 | Import Coding Standards from rpglint.json… | `vanthrex.standards.importRpglint` |  |
 | Import CSV or Excel into Table… | `vanthrex.importData` |  |
 | Import My Code for IBM i Setup (Connections, Library Lists, Actions)… | `vanthrex.importCodeForIbmi` |  |
@@ -420,9 +446,13 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Missing numbers in a numbered column (gaps) | `vanthrex.dev.sqlGaps` |  |
 | Most Frequent Values | `vanthrex.profileTable.top` |  |
 | Move Down | `vanthrex.pin.moveDown` |  |
+| Move Down | `vanthrex.macros.moveDown` |  |
 | Move Down in Library List | `vanthrex.moveLibraryDown` |  |
+| Move Filter Down | `vanthrex.filter.moveDown` |  |
+| Move Filter Up | `vanthrex.filter.moveUp` |  |
 | Move or Rename… | `vanthrex.ifsMoveTo` |  |
 | Move Up | `vanthrex.pin.moveUp` |  |
+| Move Up | `vanthrex.macros.moveUp` |  |
 | Move Up in Library List | `vanthrex.moveLibraryUp` |  |
 | My Recent Jobs | `vanthrex.myRecentJobs` |  |
 | My SQL Job (Library List and Job Log) | `vanthrex.mySqlJob` |  |
@@ -431,11 +461,14 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Negate the condition | `vanthrex.dev.negateCondition` |  |
 | NetServer File Shares | `vanthrex.netServerShares` |  |
 | Network Configuration | `vanthrex.networkConfig` |  |
+| New CL Macro from Example… | `vanthrex.macros.fromExample` |  |
+| New CL Macro… | `vanthrex.macros.new` |  |
 | New File… | `vanthrex.ifsNewFile` |  |
 | New Folder… | `vanthrex.ifsNewFolder` |  |
 | New IBM i Notebook (SQL, CL, Shell) | `vanthrex.newNotebook` |  |
 | New Member from Template… | `vanthrex.newFromTemplate` |  |
 | New Member… | `vanthrex.newMember` |  |
+| New Object Filter… | `vanthrex.filter.new` |  |
 | New Source File… | `vanthrex.newSourceFile` |  |
 | New SQL Scratchpad | `vanthrex.newSqlScratchpad` |  |
 | Notes on This Member | `vanthrex.notes.show` |  |
@@ -449,6 +482,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Open 5250 Session | `vanthrex.open5250` |  |
 | Open a Saved Set of Sources… | `vanthrex.sourceSet.open` |  |
 | Open ALTER Script | `vanthrex.compareStructure.script` |  |
+| Open CL Macros in settings.json | `vanthrex.macros.openSettings` |  |
 | Open Documentation | `vanthrex.openDocs` |  |
 | Open IBM Documentation for the Word | `vanthrex.rpg.ibmDocs` |  |
 | Open IBM i Reference | `vanthrex.openRef` |  |
@@ -500,6 +534,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Refresh | `vanthrex.refreshSpool` |  |
 | Refresh | `vanthrex.refreshJobs` |  |
 | Refresh | `vanthrex.refreshMessages` |  |
+| Refresh | `vanthrex.macros.refresh` |  |
 | Refresh SQL Table & Column Cache | `vanthrex.refreshSqlCache` |  |
 | Release Job | `vanthrex.releaseJob` |  |
 | Remove all DSPLY | `vanthrex.dev.removeDsply` |  |
@@ -509,6 +544,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Remove duplicate lines | `vanthrex.dev.uniqueLines` |  |
 | Remove EVAL and CALLP | `vanthrex.dev.removeEval` |  |
 | Remove from Favorites | `vanthrex.menus.removeFavorite` |  |
+| Remove Library | `vanthrex.macros.removeLibrary` |  |
 | Remove Library from List | `vanthrex.removeLibrary` |  |
 | Remove Message | `vanthrex.removeMessage` |  |
 | Remove the Local Source Index | `vanthrex.index.clear` |  |
@@ -529,9 +565,15 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Rows that differ from another table (EXCEPT) | `vanthrex.dev.sqlCompare` |  |
 | RPG types → SQL types | `vanthrex.dev.ibmiRpgToSql` |  |
 | Run a CL Macro… | `vanthrex.runMacro` |  |
+| Run Action… | `vanthrex.runObjectAction` |  |
+| Run Again… | `vanthrex.macros.rerun` |  |
 | Run CL Command on Several Systems… | `vanthrex.clOnSystems` |  |
 | Run CL Command… | `vanthrex.runCl` | Ctrl+Alt+L |
+| Run CL Macro… | `vanthrex.macros.run` |  |
 | Run Import | `vanthrex.importData.run` |  |
+| Run in Batch | `vanthrex.macros.runBatch` |  |
+| Run Interactive | `vanthrex.macros.runInteractive` |  |
+| Run Macro-Command… | `vanthrex.macros.runLibraryMacro` |  |
 | Run Promotion | `vanthrex.promote.run` |  |
 | Run Queue Command | `vanthrex.tracker.cl` |  |
 | Run RPG Code Checks | `vanthrex.lintCurrent` |  |
@@ -542,6 +584,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Run SQL Statement | `vanthrex.runSql` | Ctrl+Enter |
 | Run SQL Statement Here | `vanthrex.sqlLens` |  |
 | Running SQL Statements | `vanthrex.activeSql` |  |
+| Save as CL Macro… | `vanthrex.macros.fromSelection` |  |
 | Save as PDF… | `vanthrex.spoolPdf` |  |
 | Save as Shared Snippet… | `vanthrex.saveSharedSnippet` |  |
 | Save CRUD Matrix as CSV | `vanthrex.crudMatrix.csv` |  |
@@ -580,11 +623,14 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Set Protection (Production / Read-Only)… | `vanthrex.setProtection` |  |
 | Set the selected variables to empty | `vanthrex.dev.initVars` |  |
 | Short system name for a long SQL name | `vanthrex.dev.ibmiSystemName` |  |
+| Show Command Definition | `vanthrex.macros.showDefinition` |  |
 | Show IBM i Quick Menu | `vanthrex.showMenu` | Ctrl+Alt+I |
 | Show Job Log | `vanthrex.jobLog` |  |
 | Show Local History… | `vanthrex.showHistory` |  |
+| Show Macro-Command Definition | `vanthrex.macros.libraryMacroDefinition` |  |
 | Show Modules & Exports | `vanthrex.serviceProgramInfo` |  |
 | Show My Changes Since the Last Compile | `vanthrex.changedSinceCompile` |  |
+| Show or Hide Hidden Files (.name) | `vanthrex.ifsToggleHidden` |  |
 | Show Output Log | `vanthrex.showOutput` |  |
 | Show Queries Running Now | `vanthrex.activeQueries` |  |
 | Show Save File Contents | `vanthrex.saveFileContents` |  |
@@ -593,6 +639,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Simplify "= *ON" / "= *OFF" | `vanthrex.dev.simplifyIndicators` |  |
 | Size and range of a numeric type | `vanthrex.dev.ibmiNumericInfo` |  |
 | Size and rows of this table (IBM i Services) | `vanthrex.dev.sqlTableSize` |  |
+| Sort by Name / Date | `vanthrex.ifsSort` |  |
 | Sort Declarations by Name | `vanthrex.rpg.sortDeclarations` |  |
 | Sort Members by Name / Date | `vanthrex.sortMembers` |  |
 | Sort the lines (A → Z) | `vanthrex.dev.sortLines` |  |

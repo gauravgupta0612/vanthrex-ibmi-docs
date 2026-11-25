@@ -125,3 +125,9 @@ Fixed in **3.2.1**. Update the extension (Extensions view → Vanthrex → Updat
 ## PDM object list empty: SQL0104 Token EXISTS not valid
 
 Fixed in **3.3.0**. Update the extension (Extensions view → Vanthrex → Update), then open **Work with Objects (PDM)** again.
+
+## Who is editing this member?
+
+When you open a member that someone else has open, Vanthrex shows **🔒 locked by** with the person's name — in a banner at the top of the editor, when you save, in the PDM list and in the status bar. From there you can **Ask to Release** (a message to them), **Notify Me When Free**, or end their job.
+
+Since 3.4, a member open for editing in Vanthrex is locked too (a shared lock in the SQL job of your connection, released when you close the editor), so colleagues see you the same way: SEU shows the member as in use, and Vanthrex shows your name. Reading is never blocked. To turn it off, set `vanthrex.lockWhileEditing` to `false`.
