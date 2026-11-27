@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 752 commands contributed by Vanthrex for IBM i 3.3.1. Run any of them from the
+All 753 commands contributed by Vanthrex for IBM i 3.3.1. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -489,6 +489,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Open 5250 Session | `vanthrex.open5250` |  |
 | Open a Saved Set of Sources… | `vanthrex.sourceSet.open` |  |
 | Open ALTER Script | `vanthrex.compareStructure.script` |  |
+| Open Audit Log | `vanthrex.openAuditLog` |  |
 | Open CL Macros in settings.json | `vanthrex.macros.openSettings` |  |
 | Open Documentation | `vanthrex.openDocs` |  |
 | Open IBM Documentation for the Word | `vanthrex.rpg.ibmDocs` |  |
@@ -640,6 +641,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Set Protection (Production / Read-Only)… | `vanthrex.setProtection` |  |
 | Set the selected variables to empty | `vanthrex.dev.initVars` |  |
 | Short system name for a long SQL name | `vanthrex.dev.ibmiSystemName` |  |
+| Show / Hide Change Dates | `vanthrex.toggleSourceDates` | Ctrl+Alt+D |
 | Show All Connections | `vanthrex.connectionsShowAll` |  |
 | Show Command Definition | `vanthrex.macros.showDefinition` |  |
 | Show IBM i Quick Menu | `vanthrex.showMenu` | Ctrl+Alt+I |
@@ -698,7 +700,6 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | TODO and FIXME Notes in Open Sources… | `vanthrex.sourceNotes` |  |
 | Toggle Bookmark | `vanthrex.bookmark.toggle` | Ctrl+Alt+B |
 | Toggle RPG Comment | `vanthrex.rpg.toggleComment` | Ctrl+/ |
-| Toggle Source Dates (SEU) | `vanthrex.toggleSourceDates` | Ctrl+Alt+D |
 | Toggle Value (*ON / *OFF, AND / OR, = / <>…) | `vanthrex.rpg.toggleValue` | Ctrl+Alt+Shift+T |
 | Top rows per group (ROW_NUMBER) | `vanthrex.dev.sqlTopPerGroup` |  |
 | Trim the lines | `vanthrex.dev.trimLines` |  |
