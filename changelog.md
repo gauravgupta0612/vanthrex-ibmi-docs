@@ -7,7 +7,7 @@ nav_order: 99
 
 # Changelog
 
-## 3.4.0 (not released yet)
+## 3.3.1
 
 **Everything Code for IBM i users rely on — the parts Vanthrex was still missing, or could not import.**
 
