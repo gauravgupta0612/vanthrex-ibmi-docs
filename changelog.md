@@ -18,7 +18,9 @@ nav_order: 99
 
 - **Compile errors of objects with $ # @ in their name** (TEST@, SLDKFH#) were not shown (CPFA0A9 Object not found for EVFEVENT): the events file is now read with SQL in the SQL job.
 
-- **Members could not be opened or saved on some systems** with `CPD000D Command *LIBL/CPYTOSTMF not safe for a multithreaded job` (followed by `CPFA0A9 Object not found`): when the SSH job can run threads (for example with `QIBM_MULTI_THREADED=Y`, set for Java), commands that are not thread safe are refused in it. Vanthrex now notices it, runs those commands in a single-threaded job of its own and keeps doing so for that connection; nothing to set.
+- **Sources that are not on this system**: *Open source* of an object (object information, call graph…) first checks the member is on the connected system. An object keeps the source it was compiled from, often on another system: Vanthrex then says which part is missing (library, source file or member) and offers the members of the same name found on this system, instead of a copy error. The members are looked for in the library list first; searching every library that has a file of that name is only done when you choose it.
+- **Opening a member that is not there** says the same plain reason. The CPD000D warning ("not safe for a multithreaded job") is no longer shown as the cause. When the SSH job really refuses a command that is not thread safe, the command runs in a single-threaded job of its own, and keeps doing so for that connection only once that works there.
+- **Health check**: a busy SQL job (SSH still answering) is written to the log as busy, not as a lost connection.
 
 ## 3.3.1
 
