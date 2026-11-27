@@ -7,6 +7,12 @@ nav_order: 99
 
 # Changelog
 
+## 3.3.2 (not released yet)
+
+**Fixes**
+
+- **Members could not be opened or saved on some systems** with `CPD000D Command *LIBL/CPYTOSTMF not safe for a multithreaded job` (followed by `CPFA0A9 Object not found`): when the SSH job can run threads (for example with `QIBM_MULTI_THREADED=Y`, set for Java), commands that are not thread safe are refused in it. Vanthrex now notices it, runs those commands in a single-threaded job of its own and keeps doing so for that connection; nothing to set.
+
 ## 3.3.1
 
 **Everything Code for IBM i users rely on — the parts Vanthrex was still missing, or could not import.**
