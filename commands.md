@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 735 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
+All 747 commands contributed by Vanthrex for IBM i 3.3.0. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -90,6 +90,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Call Stored Procedure… | `vanthrex.callProcedure` |  |
 | Can the IBM i Reach This Host? (Ping)… | `vanthrex.networkTest` |  |
 | Cancel SQL Statement… | `vanthrex.activeSql.cancel` |  |
+| CCSID Check (Why Do Characters Look Wrong?) | `vanthrex.ccsidCheck` |  |
 | Change Character Set (CCSID)… | `vanthrex.ifsCcsid.change` |  |
 | Change Data Area Value… | `vanthrex.editDataArea` |  |
 | Change Keyword Case… | `vanthrex.rpg.keywordCase` |  |
@@ -107,6 +108,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Check for Problem Characters | `vanthrex.checkCharacters` |  |
 | Check Macro-Command… | `vanthrex.macros.checkLibraryMacro` |  |
 | Check Service Program Signatures | `vanthrex.signatureCheck` |  |
+| Choose the CCSID for This Connection… | `vanthrex.setCcsid` |  |
 | Choose Which Jobs to Show… | `vanthrex.filterJobs` |  |
 | CL command → RPG call (QSYS2.QCMDEXC) | `vanthrex.dev.rpgCl` |  |
 | CL in upper case | `vanthrex.dev.clUppercase` |  |
@@ -452,6 +454,8 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Move Filter Down | `vanthrex.filter.moveDown` |  |
 | Move Filter Up | `vanthrex.filter.moveUp` |  |
 | Move or Rename… | `vanthrex.ifsMoveTo` |  |
+| Move to Bottom of Library List | `vanthrex.moveLibraryBottom` |  |
+| Move to Top of Library List | `vanthrex.moveLibraryTop` |  |
 | Move Up | `vanthrex.pin.moveUp` |  |
 | Move Up | `vanthrex.macros.moveUp` |  |
 | Move Up in Library List | `vanthrex.moveLibraryUp` |  |
@@ -521,6 +525,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Prompt on Command Line (F4) | `vanthrex.menus.prompt` |  |
 | PTF & System Health | `vanthrex.systemHealth` |  |
 | Put the lines in a comment box | `vanthrex.dev.boxComment` |  |
+| Put the Normal Library List Back | `vanthrex.macros.resetLibraryList` |  |
 | Put the selection between ALCOBJ and DLCOBJ | `vanthrex.dev.clAllocate` |  |
 | Put the selection between OVRDBF and DLTOVR | `vanthrex.dev.clOverride` |  |
 | Quote each line | `vanthrex.dev.quoteLines` |  |
@@ -538,6 +543,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Refresh | `vanthrex.macros.refresh` |  |
 | Refresh SQL Table & Column Cache | `vanthrex.refreshSqlCache` |  |
 | Release Job | `vanthrex.releaseJob` |  |
+| Release or Take My Edit Lock on This Member | `vanthrex.lockMine` |  |
 | Remove all DSPLY | `vanthrex.dev.removeDsply` |  |
 | Remove Binding Directory Entry… | `vanthrex.bnddir.remove` |  |
 | Remove blank lines | `vanthrex.dev.removeBlank` |  |
@@ -554,6 +560,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Rename Library… | `vanthrex.renameLibrary` |  |
 | Rename Member… | `vanthrex.renameMember` |  |
 | Rename or Move… | `vanthrex.moveRenameObject` |  |
+| Reopen with CCSID… | `vanthrex.reopenWithCcsid` |  |
 | Reply List Check (Visual) | `vanthrex.replyListCheck` |  |
 | Reply to Inquiry Message | `vanthrex.alerts.reply` |  |
 | Reply… | `vanthrex.replyMessage` |  |
@@ -569,12 +576,15 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Run a CL Macro… | `vanthrex.runMacro` |  |
 | Run Action… | `vanthrex.runObjectAction` |  |
 | Run Again… | `vanthrex.macros.rerun` |  |
+| Run CL Command in Macro Library List… | `vanthrex.macros.runClInLibraryList` |  |
+| Run CL Command in the Source Job | `vanthrex.sourceJobRun` |  |
 | Run CL Command on Several Systems… | `vanthrex.clOnSystems` |  |
 | Run CL Command… | `vanthrex.runCl` | Ctrl+Alt+L |
 | Run CL Macro… | `vanthrex.macros.run` |  |
 | Run Import | `vanthrex.importData.run` |  |
 | Run in Batch | `vanthrex.macros.runBatch` |  |
 | Run Interactive | `vanthrex.macros.runInteractive` |  |
+| Run Library List Command | `vanthrex.runLibraryListCommand` |  |
 | Run Macro-Command… | `vanthrex.macros.runLibraryMacro` |  |
 | Run Promotion | `vanthrex.promote.run` |  |
 | Run Queue Command | `vanthrex.tracker.cl` |  |
@@ -629,6 +639,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Show Command Definition | `vanthrex.macros.showDefinition` |  |
 | Show IBM i Quick Menu | `vanthrex.showMenu` | Ctrl+Alt+I |
 | Show Job Log | `vanthrex.jobLog` |  |
+| Show Job Log of the Source Job | `vanthrex.sourceJobLog` |  |
 | Show Local History… | `vanthrex.showHistory` |  |
 | Show Macro-Command Definition | `vanthrex.macros.libraryMacroDefinition` |  |
 | Show Modules & Exports | `vanthrex.serviceProgramInfo` |  |
@@ -700,6 +711,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Upload a File from This PC (Replace Member)… | `vanthrex.uploadMember` |  |
 | Upload Files or a Folder Here… | `vanthrex.ifsUpload` |  |
 | Upload Save File from this PC… | `vanthrex.uploadSaveFile` |  |
+| Upload Sources from This PC (Folder → Library)… | `vanthrex.uploadSources` |  |
 | Upper case (literals untouched) | `vanthrex.dev.upperCase` |  |
 | Use compound assignments (x += 1) | `vanthrex.dev.compoundAssign` |  |
 | User Objects in IBM Libraries (QSYS, QSYS2, QGPL) | `vanthrex.ibmLibraryObjects` |  |
