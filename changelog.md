@@ -9,7 +9,14 @@ nav_order: 99
 
 ## 3.3.2 (not released yet)
 
+- **Compile with Prompt (F4)**: in the *Compile* list, the **✎** button on a line prompts its command before compiling, as F4 on the green screen: every parameter of CRTBNDRPG, CRTRPGMOD, CRTSQLRPGI… in a form, filled with the action's values. Change what you need (DBGVIEW(*ALL), TGTRLS, another object library…), then *Apply* compiles; Enter compiles without the prompt, as before. *Compile with Prompt (F4)…* (right-click a member or an IFS file, the editor, or `Ctrl+Alt+Shift+C`) chooses the action and prompts it. An action whose command starts with **?** (as in Code for IBM i) is always prompted; PASE and QShell actions are shown as text to change. Compile errors are read for the object named in the prompt, even when it was changed there.
+- **F4 prompts like the green screen**: every parameter shows its value **or its default** (qualified defaults as `*LIBL/QDDSSRC`), defaults are left out of the command, the main parameters come first and the others are under **Additional parameters — F10**.
+- **Your profile is checked before the prompt**, as the system checks it when the command runs, and shown on top of the form: user class and special authorities, authority to the command, limited capabilities against ALWLMTUSR, reading the source file and creating in the target library. When the profile may not run the command, *Apply* is disabled.
+- **Library list of this session** under the connection in use (Connections view): every library of the source job in search order, with its part (System, Product, Current library, User). **+** adds a library to the user part (top or bottom), ↑ ↓ move user libraries, **×** removes a library from the user part, the current library, or the system part (CHGSYSLIBL … *REMOVE in the source job only — for this session or **each time you connect**; ↺ puts it back). The tooltip of the connection in use shows the same list, with the source job, the SQL engine and the CCSID, and the view title names the connection in use.
+
 **Fixes**
+
+- **Compile errors of objects with $ # @ in their name** (TEST@, SLDKFH#) were not shown (CPFA0A9 Object not found for EVFEVENT): the events file is now read with SQL in the SQL job.
 
 - **Members could not be opened or saved on some systems** with `CPD000D Command *LIBL/CPYTOSTMF not safe for a multithreaded job` (followed by `CPFA0A9 Object not found`): when the SSH job can run threads (for example with `QIBM_MULTI_THREADED=Y`, set for Java), commands that are not thread safe are refused in it. Vanthrex now notices it, runs those commands in a single-threaded job of its own and keeps doing so for that connection; nothing to set.
 

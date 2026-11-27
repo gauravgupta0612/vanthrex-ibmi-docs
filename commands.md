@@ -7,7 +7,7 @@ nav_order: 1
 
 # Commands
 
-All 747 commands contributed by Vanthrex for IBM i 3.3.1. Run any of them from the
+All 752 commands contributed by Vanthrex for IBM i 3.3.1. Run any of them from the
 Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-click menus and view toolbars.
 
 | Command | ID | Keys |
@@ -32,6 +32,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Add IBM i Connection… | `vanthrex.addConnection` |  |
 | Add Job Schedule Entry… | `vanthrex.addJobSchedule` |  |
 | Add Library to Library List | `vanthrex.tracker.addLibrary` |  |
+| Add Library to This Session | `vanthrex.sessionLibraryAdd` |  |
 | Add Library… | `vanthrex.addLibrary` |  |
 | Add Library… | `vanthrex.macros.addLibrary` |  |
 | Add Message Description… | `vanthrex.messageFile.add` |  |
@@ -151,6 +152,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Compile Current Source | `vanthrex.compile` | Ctrl+Alt+C |
 | Compile History | `vanthrex.compileHistory` |  |
 | Compile Local File on IBM i | `vanthrex.compileLocal` |  |
+| Compile with Prompt (F4)… | `vanthrex.compilePrompt` | Ctrl+Alt+Shift+C |
 | Compile With… | `vanthrex.compileWith` |  |
 | Compress (zip / tar)… | `vanthrex.ifsCompress` |  |
 | Connect | `vanthrex.connect` |  |
@@ -524,6 +526,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Prompt and Run CL Command (F4)… | `vanthrex.promptCl` |  |
 | Prompt on Command Line (F4) | `vanthrex.menus.prompt` |  |
 | PTF & System Health | `vanthrex.systemHealth` |  |
+| Put Back in the System Library List | `vanthrex.sessionLibraryRestore` |  |
 | Put the lines in a comment box | `vanthrex.dev.boxComment` |  |
 | Put the Normal Library List Back | `vanthrex.macros.resetLibraryList` |  |
 | Put the selection between ALCOBJ and DLCOBJ | `vanthrex.dev.clAllocate` |  |
@@ -541,6 +544,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Refresh | `vanthrex.refreshJobs` |  |
 | Refresh | `vanthrex.refreshMessages` |  |
 | Refresh | `vanthrex.macros.refresh` |  |
+| Refresh Session Library List | `vanthrex.sessionLibraryRefresh` |  |
 | Refresh SQL Table & Column Cache | `vanthrex.refreshSqlCache` |  |
 | Release Job | `vanthrex.releaseJob` |  |
 | Release or Take My Edit Lock on This Member | `vanthrex.lockMine` |  |
@@ -552,6 +556,7 @@ Command Palette (**Ctrl+Shift+P**, type *Vanthrex*). Most are also on right-clic
 | Remove EVAL and CALLP | `vanthrex.dev.removeEval` |  |
 | Remove from Favorite Connections | `vanthrex.connectionUnfavorite` |  |
 | Remove from Favorites | `vanthrex.menus.removeFavorite` |  |
+| Remove from This Session's Library List | `vanthrex.sessionLibraryRemove` |  |
 | Remove Library | `vanthrex.macros.removeLibrary` |  |
 | Remove Library from List | `vanthrex.removeLibrary` |  |
 | Remove Message | `vanthrex.removeMessage` |  |
